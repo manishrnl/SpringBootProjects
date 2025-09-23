@@ -26,14 +26,14 @@ public class DepartmentDTO {
     private boolean isActive;
 
 
-    @DateTimeAnnotation(pattern = "EEEE MMMM dd yyyy hh:mm:ss a", zone = "Asia/Kolkata",
-            message = "Created At is Required")
+//    @DateTimeAnnotation(pattern = "EEEE MMMM dd yyyy hh:mm:ss a", zone = "Asia/Kolkata",message = "Created At is Required")
+    @CreationTimestamp
     private LocalDateTime createdAt;
 
 
 //    @CheckPasswordAnnotation(message = "Password is required")
-    @Pattern(regexp = "^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{10," +
-            "}$" ,message = "Password is required")
-    private String password;
+//    @Pattern(regexp = "^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{10,}$" ,message = "Password is required")
+    @NotNull(message = "Password must not be null")
+        private String password;
 
 }
